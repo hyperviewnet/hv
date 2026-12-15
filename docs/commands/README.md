@@ -1,0 +1,113 @@
+# Command reference
+
+One page per `hv` command, generated from the command tree by `scripts/gen-docs.sh`. `hv <command> --help` prints the same text.
+
+- [hv](hv.md) — HyperView command-line interface
+  - [hv approvals](hv_approvals.md) — Request and track approval for gated capabilities
+    - [hv approvals list](hv_approvals_list.md) — Show this API key's open requests and live grants on the session's system
+    - [hv approvals request](hv_approvals_request.md) — Ask for approval of capabilities this API key cannot use yet on a system
+    - [hv approvals status](hv_approvals_status.md) — Show one approval request (status is data — always exits 0)
+    - [hv approvals wait](hv_approvals_wait.md) — Block until the request is decided, then exit on the verdict
+  - [hv apps](hv_apps.md) — Discover launchable applications on a remote system
+    - [hv apps list](hv_apps_list.md) — List launchable applications
+  - [hv auth](hv_auth.md) — Manage HyperView credentials
+    - [hv auth login](hv_auth_login.md) — Validate credentials and cache a JWT
+    - [hv auth logout](hv_auth_logout.md) — Remove cached credentials
+    - [hv auth status](hv_auth_status.md) — Verify credentials and report their source
+  - [hv capabilities](hv_capabilities.md) — Inspect the automation capability catalog
+    - [hv capabilities check](hv_capabilities_check.md) — Report capabilities actually granted on a session
+    - [hv capabilities list](hv_capabilities_list.md) — Print the bundled capability registry
+  - [hv clipboard](hv_clipboard.md) — Read and write the remote clipboard
+    - [hv clipboard get](hv_clipboard_get.md) — Read the remote clipboard
+    - [hv clipboard set](hv_clipboard_set.md) — Write the remote clipboard
+  - [hv desktop](hv_desktop.md) — Log in/out and lock the interactive session on a remote system
+    - [hv desktop lock](hv_desktop_lock.md) — Lock the remote interactive session
+    - [hv desktop login](hv_desktop_login.md) — Log a user into the remote interactive session (or unlock it)
+    - [hv desktop logout](hv_desktop_logout.md) — Log the current user out of the remote interactive session
+    - [hv desktop unlock](hv_desktop_unlock.md) — Unlock the locked session of the currently logged-in remote user
+  - [hv examples](hv_examples.md) — Show curated example invocations
+  - [hv exec](hv_exec.md) — Run a command, program, or script on a remote system
+  - [hv file](hv_file.md) — Transfer, inspect, and manage files on a remote system
+    - [hv file append](hv_file_append.md) — Append content to a remote file
+    - [hv file copy](hv_file_copy.md) — Copy a remote path
+    - [hv file delete](hv_file_delete.md) — Delete a remote file or directory
+    - [hv file get](hv_file_get.md) — Read a remote file
+    - [hv file list](hv_file_list.md) — List a remote directory
+    - [hv file mkdir](hv_file_mkdir.md) — Create a directory on the remote system
+    - [hv file move](hv_file_move.md) — Move/rename a remote path
+    - [hv file put](hv_file_put.md) — Upload a local file to the remote system
+    - [hv file stat](hv_file_stat.md) — Show metadata for a remote path
+  - [hv guide](hv_guide.md) — Show the AI-optimized hv overview
+  - [hv input](hv_input.md) — Send mouse and keyboard input to a remote system
+    - [hv input click](hv_input_click.md) — Send a mouse click (at coordinates, or on a named UI element)
+    - [hv input drag](hv_input_drag.md) — Drag the mouse along a polyline path
+    - [hv input key](hv_input_key.md) — Press a key, or a modifier chord
+    - [hv input key-down](hv_input_key-down.md) — Press one key and leave it down
+    - [hv input key-up](hv_input_key-up.md) — Release a key held by key-down
+    - [hv input mouse-down](hv_input_mouse-down.md) — Press a mouse button and leave it down
+    - [hv input mouse-up](hv_input_mouse-up.md) — Release a mouse button held by mouse-down
+    - [hv input move](hv_input_move.md) — Move the mouse cursor
+    - [hv input release-all](hv_input_release-all.md) — Release every key and button held on the system
+    - [hv input scroll](hv_input_scroll.md) — Scroll the mouse wheel
+    - [hv input type](hv_input_type.md) — Type a text string
+  - [hv inspect](hv_inspect.md) — Probe a system: OS, displays, active window, capabilities
+  - [hv mcp](hv_mcp.md) — Embedded MCP server and client config installer
+    - [hv mcp install](hv_mcp_install.md) — Write the MCP config snippet for the given AI client
+    - [hv mcp serve](hv_mcp_serve.md) — Run the embedded MCP server over stdio
+    - [hv mcp uninstall](hv_mcp_uninstall.md) — Remove the hyperview MCP server entry
+  - [hv process](hv_process.md) — List and query processes on a remote system
+    - [hv process get](hv_process_get.md) — Query a single process by PID
+    - [hv process list](hv_process_list.md) — List processes
+  - [hv provision](hv_provision.md) — Get the HyperView server install command for new VMs
+    - [hv provision install-command](hv_provision_install-command.md) — Mint a provisioning token and print its install command for one OS
+    - [hv provision installs](hv_provision_installs.md) — List what HyperView server installers reported, per run
+    - [hv provision keys](hv_provision_keys.md) — List the installation keys this API key may use
+    - [hv provision revoke](hv_provision_revoke.md) — Stop a provisioning token installing anything more
+    - [hv provision tokens](hv_provision_tokens.md) — List the provisioning tokens this API key minted
+  - [hv say](hv_say.md) — Show a message on the remote screen (or clear it)
+  - [hv screenshot](hv_screenshot.md) — Capture a screenshot from a remote system
+  - [hv session](hv_session.md) — Manage automation sessions
+    - [hv session actions](hv_session_actions.md) — Print the action log of a session this API key opened
+    - [hv session end](hv_session_end.md) — Close an automation session
+    - [hv session get](hv_session_get.md) — Fetch one session by UUID
+    - [hv session list](hv_session_list.md) — List this API key's open automation sessions
+    - [hv session start](hv_session_start.md) — Create (or reuse) an automation session against a system
+  - [hv skill](hv_skill.md) — Install the HyperView skill into AI client instructions/skills
+    - [hv skill install](hv_skill_install.md) — Install the hv skill into the named AI client
+    - [hv skill status](hv_skill_status.md) — Check whether installed skill folders match this hv's bundle
+    - [hv skill uninstall](hv_skill_uninstall.md) — Remove the hv skill from the AI client
+    - [hv skill update](hv_skill_update.md) — Refresh installed skill folders that are out of date
+  - [hv spawn](hv_spawn.md) — Launch a process on a remote system without waiting (returns its PID)
+  - [hv support](hv_support.md) — DesktopAgent support links — temporary, consent-based access to a person's desktop
+    - [hv support create](hv_support_create.md) — Create a DesktopAgent support link
+    - [hv support end](hv_support_end.md) — End a live support session (the agent closes and deletes itself)
+    - [hv support list](hv_support_list.md) — List this API key's support links (newest first)
+    - [hv support release-control](hv_support_release-control.md) — Hand control back to the person (session returns to view-only)
+    - [hv support request-control](hv_support_request-control.md) — Ask the person for control (Allow/Deny prompt on their screen)
+    - [hv support revoke](hv_support_revoke.md) — Revoke an unused support link
+    - [hv support status](hv_support_status.md) — Show a support link's current status
+    - [hv support wait](hv_support_wait.md) — Block until the person starts sharing, then print the system UUID
+  - [hv system-info](hv_system-info.md) — Fetch a live system-info snapshot for a session
+  - [hv systems](hv_systems.md) — List and look up systems in your HyperView account
+    - [hv systems get](hv_systems_get.md) — Look up a system by UUID or name
+    - [hv systems list](hv_systems_list.md) — List systems within the API key's allowed scope
+    - [hv systems retire](hv_systems_retire.md) — Remove systems this API key provisioned, once their VMs are gone
+    - [hv systems wait](hv_systems_wait.md) — Wait for a newly installed system to register
+  - [hv ui](hv_ui.md) — Find and read on-screen UI elements via the accessibility tree
+    - [hv ui at-point](hv_ui_at-point.md) — Show the UI element under a screen point
+    - [hv ui find](hv_ui_find.md) — Find UI elements by name and/or role
+    - [hv ui get-text](hv_ui_get-text.md) — Read an element's text without a screenshot
+    - [hv ui tree](hv_ui_tree.md) — Read a depth-capped accessibility tree
+  - [hv upgrade](hv_upgrade.md) — Install the console's recommended hv over this one
+  - [hv version](hv_version.md) — Print version information
+  - [hv wait](hv_wait.md) — Wait for a window, element or text, then observe — without acting
+  - [hv window](hv_window.md) — List and control windows on a remote system
+    - [hv window close](hv_window_close.md) — Close a window (sends WM_CLOSE; the answer reports closed, and foreground when the window stayed open — a save prompt; 4.3.38.0+)
+    - [hv window focus](hv_window_focus.md) — Focus a window
+    - [hv window get](hv_window_get.md) — Show one window by ID
+    - [hv window list](hv_window_list.md) — List open windows
+    - [hv window maximize](hv_window_maximize.md) — Maximize a window
+    - [hv window minimize](hv_window_minimize.md) — Minimize a window
+    - [hv window move](hv_window_move.md) — Move a window to a display-local position
+    - [hv window resize](hv_window_resize.md) — Resize a window
+    - [hv window restore](hv_window_restore.md) — Restore a window to normal size
