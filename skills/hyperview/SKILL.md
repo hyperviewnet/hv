@@ -24,7 +24,8 @@ installing the HyperView server on an end user's machine.
 - **Otherwise, if HyperView MCP tools are offered** (`session_ensure`,
   `screenshot`, `exec`, …): use the tools, and do not install hv unless the
   user asks. The guidance below still applies; map the names:
-  `hv session start` → `session_ensure`, `hv systems list` → `systems_find`,
+  `hv session start` → `session_ensure`,
+  `hv systems list` → `systems_find` (no name lists them all),
   `hv input click` → `input_click`, `hv ui find` → `ui_find`,
   `hv file put` → `file_put`. Flags are arguments: `--wait` → `wait`,
   `--observe` → `observe`, `--session <uuid>` → `session`, `--task` → `task`.

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.9
+
+- **The MCP tool `systems_find` lists every system the key reaches when called without `name_or_uuid`** (or with `""`), so an assistant can answer "which computers can I use?". It returns `{"systems": [...], "total": N, "truncated": bool}`, online systems first, then by host name, at most 50 rows; `folder_uuid` and `online_only` still filter. A key that reaches nothing gets an empty list and a hint, not an error. A name that matches several systems returns `candidates` in the same order and with the same 50-row limit, plus `total` and `truncated`. A uuid, a single match and a name with no match work as before. The console's hosted MCP endpoint behaves the same.
+
 ## v0.7.8
 
 - **The public repo is a HyperView plugin** for Claude Code, Codex and Antigravity CLI (and carries a Cursor manifest, not listed yet): the hyperview skill plus the console's hosted MCP server `https://console.hyperview.net/api/mcp`, which you sign in to with OAuth. It does not install `hv`. If `hv` is already installed and signed in, the agent uses that instead. Claude Code: `/plugin install hyperview --marketplace hyperviewnet/hv` (2.1.275+; older: `claude plugin marketplace add hyperviewnet/hv`, then `claude plugin install hyperview@hyperview`), then sign in from `/mcp`. Codex: `codex plugin marketplace add hyperviewnet/hv`, `codex plugin add hyperview@hyperview`, `codex mcp login hyperview`. Antigravity CLI: `agy plugin install https://github.com/hyperviewnet/hv`, then `/plugin` > hyperview > Sign in. A client that also has an `hv mcp install` entry shows two sets of HyperView tools; keep one.
