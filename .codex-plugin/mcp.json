@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hyperview": {
+      "type": "streamable-http",
+      "url": "https://console.hyperview.net/api/mcp"
+    }
+  }
+}

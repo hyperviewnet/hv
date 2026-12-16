@@ -1,0 +1,24 @@
+{
+  "name": "hyperview",
+  "displayName": "HyperView",
+  "version": "0.7.8",
+  "description": "HyperView lets AI agents like Claude Code work on a different computer — Windows, Mac, or Linux — and controls what they're allowed to do there.",
+  "author": {
+    "name": "ReadyTech Corporation"
+  },
+  "homepage": "https://hyperview.net/ai",
+  "repository": "https://github.com/hyperviewnet/hv",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "remote-desktop",
+    "computer-use",
+    "automation"
+  ],
+  "logo": "assets/icon.png",
+  "mcpServers": {
+    "hyperview": {
+      "url": "https://console.hyperview.net/api/mcp"
+    }
+  }
+}

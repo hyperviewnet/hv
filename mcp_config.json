@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "hyperview": {
+      "url": "https://console.hyperview.net/api/mcp"
+    }
+  }
+}

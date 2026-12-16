@@ -47,7 +47,7 @@ hv auth status
 ```sh
 hv systems list
 hv session start <system name> --task "Trying hv for the first time"
-hv screenshot --session <uuid> --display 0 --output shot.png
+hv screenshot --session <uuid> --output shot.png
 ```
 
 What each step does:

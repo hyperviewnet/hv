@@ -3,7 +3,7 @@
   "name": "net.hyperview/hv",
   "title": "HyperView MCP",
   "description": "AI agents work on a different Windows, Mac or Linux computer. You control what they can do there.",
-  "version": "0.7.7",
+  "version": "0.7.8",
   "websiteUrl": "https://hyperview.net/ai",
   "repository": {
     "url": "https://github.com/hyperviewnet/hv",
@@ -21,9 +21,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-linux-amd64.mcpb",
-      "version": "0.7.7",
-      "fileSha256": "e60b29c2fbcaa41347163df30bfed8de120547be39bc8dfbc81d57a375687bce",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-linux-amd64.mcpb",
+      "version": "0.7.8",
+      "fileSha256": "251f16ff002ef8bc7d484d83bb8324f197b8bd8a3e84ba38b6cb87db95a271d3",
       "transport": {
         "type": "stdio"
       },
@@ -43,9 +43,9 @@
     },
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-linux-arm64.mcpb",
-      "version": "0.7.7",
-      "fileSha256": "9a5afd68815a4ccf65a539de8276adfe1a164b7a0d6cfb0b51d7ee241edfddc5",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-linux-arm64.mcpb",
+      "version": "0.7.8",
+      "fileSha256": "23e61d4f26c0bfab84a928ccc30232cda72ca81d33246aeeab555a5a63febfcf",
       "transport": {
         "type": "stdio"
       },
@@ -65,9 +65,9 @@
     },
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-windows-amd64.mcpb",
-      "version": "0.7.7",
-      "fileSha256": "2c0e4d20bbc63a5addcb1f7dbd17c9643c85f152fbd5221142bac87140958724",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-windows-amd64.mcpb",
+      "version": "0.7.8",
+      "fileSha256": "06f7398d6046e0c017f952e6becd6eecb6fbb4dd7cbc8cfd5bd9f0f3cd0c35d5",
       "transport": {
         "type": "stdio"
       },
@@ -87,9 +87,9 @@
     },
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-windows-arm64.mcpb",
-      "version": "0.7.7",
-      "fileSha256": "882dee95ca5fa467b230a6cf0531ed2b76fb5b756cc43b60f5cb0ab92174e8a0",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-windows-arm64.mcpb",
+      "version": "0.7.8",
+      "fileSha256": "e6555285c1fcd6a1817959f2d87d3bdcf7544d755da1058ddf462244f3b07140",
       "transport": {
         "type": "stdio"
       },
@@ -109,9 +109,9 @@
     },
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-darwin-amd64.mcpb",
-      "version": "0.7.7",
-      "fileSha256": "d021a1d5469f410e83b1d687626624c8410870a05df899a45aaa485a3426bd05",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-darwin-amd64.mcpb",
+      "version": "0.7.8",
+      "fileSha256": "cf2fb322bd73840fcf9bb0754fdc2df63f5cf88df7a6adc6bf100a78926adefc",
       "transport": {
         "type": "stdio"
       },
@@ -131,9 +131,9 @@
     },
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-darwin-arm64.mcpb",
-      "version": "0.7.7",
-      "fileSha256": "916127651a4bab72b183cefd63d97d3d0667dd92a882039248cf7cad8a9a8c3f",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-darwin-arm64.mcpb",
+      "version": "0.7.8",
+      "fileSha256": "17e90fbb3e3c6747f78e9fc2f71626c9a43f784320edf9fb91ca3cdbd14eaaee",
       "transport": {
         "type": "stdio"
       },

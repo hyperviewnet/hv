@@ -23,6 +23,45 @@ Access rules decide which computers a key can reach. Every action is logged with
 
 **Works with:** Claude Code, Codex, Antigravity CLI, Cursor, Windsurf and Cline through MCP or a skill; Aider through an instructions file. The computer the agent uses can run Windows, macOS or Linux. `hv` itself runs on Linux, macOS and Windows.
 
+## Install as a plugin
+
+The HyperView plugin holds the hyperview skill and a connection to `console.hyperview.net` that you sign in to. It does not install `hv`. If `hv` is already installed and signed in, the agent uses that instead.
+
+Claude Code 2.1.275 or later:
+
+```
+/plugin install hyperview --marketplace hyperviewnet/hv
+```
+
+Older Claude Code:
+
+```sh
+claude plugin marketplace add hyperviewnet/hv
+claude plugin install hyperview@hyperview
+```
+
+In Claude Code, sign in from `/mcp`.
+
+Codex:
+
+```sh
+codex plugin marketplace add hyperviewnet/hv
+codex plugin add hyperview@hyperview
+codex mcp login hyperview
+```
+
+Antigravity CLI:
+
+```sh
+agy plugin install https://github.com/hyperviewnet/hv
+```
+
+Then sign in from `/plugin` > hyperview > Sign in.
+
+Cursor: use `hv mcp install --client=cursor` (below).
+
+If you already ran `hv mcp install` for the same client, it now has two sets of HyperView tools. Keep one: remove the plugin or the `hyperview` entry `hv mcp install` wrote.
+
 ## Install hv
 
 On the computer where your agent runs (your laptop, a dev VM, a CI runner), not on the computer the agent will use.
@@ -56,8 +95,8 @@ Or download an archive from [Releases](https://github.com/hyperviewnet/hv/releas
 
    ```sh
    hv systems list
-   hv session start <system name>
-   hv screenshot --session current --display 0 --output shot.png
+   hv session start <system name> --task "Trying hv for the first time"
+   hv screenshot --session <uuid> --output shot.png
    ```
 
 6. Connect your agent:

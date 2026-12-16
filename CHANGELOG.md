@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.8
+
+- **The public repo is a HyperView plugin** for Claude Code, Codex and Antigravity CLI (and carries a Cursor manifest, not listed yet): the hyperview skill plus the console's hosted MCP server `https://console.hyperview.net/api/mcp`, which you sign in to with OAuth. It does not install `hv`. If `hv` is already installed and signed in, the agent uses that instead. Claude Code: `/plugin install hyperview --marketplace hyperviewnet/hv` (2.1.275+; older: `claude plugin marketplace add hyperviewnet/hv`, then `claude plugin install hyperview@hyperview`), then sign in from `/mcp`. Codex: `codex plugin marketplace add hyperviewnet/hv`, `codex plugin add hyperview@hyperview`, `codex mcp login hyperview`. Antigravity CLI: `agy plugin install https://github.com/hyperviewnet/hv`, then `/plugin` > hyperview > Sign in. A client that also has an `hv mcp install` entry shows two sets of HyperView tools; keep one.
+- **The hyperview skill works with the HyperView MCP tools as well as with `hv`.** A new section at the top says which to use: `hv` when it is installed; otherwise the HyperView tools, with a map from commands and flags to tool names and arguments (`hv session start` → `session_ensure`, `--wait` → `wait`); never both in one task. SKILL.md is shorter, so Antigravity CLI reads all of it: held input, on-screen narration, Windows 4.3.21.0 menus and dialogs, and working without the accessibility tree moved to the new `references/gui.md`, with a link where each was.
+- **README fix:** "The first five minutes" now opens the session with `--task` and passes its uuid (`--session current` does not exist), and the first screenshot in the README and `docs/quickstart.md` no longer passes `--display 0`.
+
 ## v0.7.7
 
 - **The console's hosted MCP endpoint has one address.** `hv guide mcp`

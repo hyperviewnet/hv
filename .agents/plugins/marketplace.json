@@ -1,0 +1,20 @@
+{
+  "name": "hyperview",
+  "interface": {
+    "displayName": "HyperView"
+  },
+  "plugins": [
+    {
+      "name": "hyperview",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

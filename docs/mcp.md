@@ -8,6 +8,7 @@
 - [How the tools behave](#how-the-tools-behave)
 - [Other clients](#other-clients)
 - [Cloud assistants](#cloud-assistants)
+- [Plugins](#plugins)
 
 ## Install the server into a client
 
@@ -126,3 +127,7 @@ You do not need `hv` for Claude.ai, Gemini or ChatGPT (ChatGPT on the plans that
 3. On the approval page, choose a connector key or let the console create one, and approve. A new key reaches the systems and folders you own and asks for approval on risky actions.
 
 Screenshots, UI trees, clipboard and file contents returned by the tools pass through the assistant vendor; creating a connector key is the opt-in to that. **Re-key** on a connector key disconnects every assistant.
+
+## Plugins
+
+Claude Code, Codex and Antigravity CLI can install HyperView as a plugin from this repo: the hyperview skill plus the hosted endpoint above, which you sign in to. It does not install `hv`. See [Install as a plugin](../README.md#install-as-a-plugin). A client that also has an `hv mcp install` entry shows two sets of HyperView tools; keep one.

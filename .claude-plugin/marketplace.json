@@ -1,0 +1,14 @@
+{
+  "name": "hyperview",
+  "description": "HyperView plugins",
+  "owner": {
+    "name": "ReadyTech Corporation"
+  },
+  "plugins": [
+    {
+      "name": "hyperview",
+      "source": "./",
+      "description": "HyperView lets AI agents like Claude Code work on a different computer — Windows, Mac, or Linux — and controls what they're allowed to do there."
+    }
+  ]
+}

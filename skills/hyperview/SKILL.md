@@ -1,6 +1,6 @@
 ---
 name: hyperview
-description: Drive HyperView remote desktop systems from the command line with the `hv` CLI — find and click UI elements by name via the accessibility tree, act and verify in one call with --wait/--observe, take screenshots, click and type, run shell commands, discover and launch installed applications, transfer files, and inspect windows and processes on remote machines. Use whenever the user wants to control, automate, test, or inspect a HyperView system or remote desktop: "take a screenshot of <system>", "click the button on <system>", "run this command on the remote machine", "open a drawing app on the system", "drive my HyperView system", "automate a QA flow on the desktop", "copy a file onto the system". NOT for helping a person on their own machine — that is a DesktopAgent support link (the desktopagent skill), never a server install.
+description: Drive HyperView remote desktop systems with the `hv` CLI or the HyperView MCP tools — find and click UI elements by name via the accessibility tree, act and verify in one call with --wait/--observe, take screenshots, click and type, run shell commands, discover and launch installed applications, transfer files, and inspect windows and processes on remote machines. Use whenever the user wants to control, automate, test, or inspect a HyperView system or remote desktop: "take a screenshot of <system>", "click the button on <system>", "run this command on the remote machine", "open a drawing app on the system", "drive my HyperView system", "automate a QA flow on the desktop", "copy a file onto the system". NOT for helping a person on their own machine — that is a DesktopAgent support link (the desktopagent skill), never a server install.
 allowed-tools: Bash(hv:*)
 ---
 
@@ -16,6 +16,24 @@ Systems here are machines the account already manages. If instead a *person*
 needs help on *their own* computer, use a DesktopAgent support link
 (`hv support create`, covered by the desktopagent skill) — do not suggest
 installing the HyperView server on an end user's machine.
+
+## Which way in: `hv` or the HyperView tools
+
+- **`hv` is installed and signed in** (`hv auth status` exits 0): use it. The
+  rest of this file is written for it.
+- **Otherwise, if HyperView MCP tools are offered** (`session_ensure`,
+  `screenshot`, `exec`, …): use the tools, and do not install hv unless the
+  user asks. The guidance below still applies; map the names:
+  `hv session start` → `session_ensure`, `hv systems list` → `systems_find`,
+  `hv input click` → `input_click`, `hv ui find` → `ui_find`,
+  `hv file put` → `file_put`. Flags are arguments: `--wait` → `wait`,
+  `--observe` → `observe`, `--session <uuid>` → `session`, `--task` → `task`.
+  Provisioning, support links, held input and file listing need hv.
+- **Neither:** tell the user to sign in to the HyperView server in their
+  client's MCP settings, or to install hv and run `hv auth login`.
+
+Do not mix the two in one task: they can be signed in with different API
+keys, and a session opened by one key does not work for another.
 
 ## 1. Authenticate and pick a system
 
@@ -102,7 +120,7 @@ hv spawn --session <uuid> --wait window:calculator --wait-timeout-ms 10000 --obs
 # no tree: click by pixel, still wait for what it opens
 hv input click --session <uuid> --display <id> --x 320 --y 480 --wait window:Properties --observe tree
 
-# fallback, no predicate to name: a Windows 11 menu flyout (below)
+# fallback, no predicate to name: a Windows 11 menu flyout (references/gui.md)
 hv input click --session <uuid> --element File --wait stable
 ```
 
@@ -128,26 +146,9 @@ implicit `0`.
   match a Safari tab titled "Firefox". With it, `--wait window` needs no name:
   `--wait window --wait-app CoreServicesUIAgent` catches an untitled macOS
   dialog. Not for `process:` or `stable`.
-- On server 4.3.21.0 (Windows), items of a menu or popup that lives in its own
-  window — Windows 11 / WinUI flyouts such as Notepad's File menu — exist only
-  while the menu is open, and even then are not visible to `element:`/`text:` or
-  to `--observe tree`, although `hv ui find` and `hv input click --session <uuid> --element` see
-  them. Open the menu with `--wait stable`, then click the item by name.
-  Flyouts like Search and Start take focus after the click returns: click with
-  `--wait stable`, then type.
-- On server 4.3.21.0 (Windows), a dialog owned by its application — Save as,
-  Open, Print, message boxes — is not in the window list, so `window:NAME` never
-  matches it and, while it has focus, there is no scope window: a multi-display
-  box answers `display_ambiguous` and `--observe tree` does not describe the
-  dialog. Wait for one of the dialog's controls instead and name the display:
-
-  ```sh
-  hv input click --session <uuid> --element "Save as" --role menu_item --wait 'element:File name:/edit' \
-      --wait-display 0 --observe 'text:File name:/edit'
-  hv input key --session <uuid> --key escape --wait 'gone:element:File name:' --wait-display 0
-  ```
-
-  On Linux, dialogs are ordinary windows and `window:` works.
+- **Windows server 4.3.21.0:** menu flyouts (Windows 11 / WinUI) and dialogs
+  an application owns (Save as, Open, Print, message boxes) are invisible to
+  some waits — how to wait for them: [references/gui.md](references/gui.md#windows-flyouts-and-owned-dialogs).
 - **Observe what answers the question:** `text:<name>` or `tree` answers "did it
   work", `windows` answers "what is in front", `screen` only when the question is
   visual (`window` before `screen`). Images are written like `hv screenshot`
@@ -290,81 +291,15 @@ hv input drag --session <uuid> --from-element Firefox --to-element Applications 
   ambiguous, narrow with `--role`/`--app`/`--window` or `--exact`. A refused
   click names the element that is really there; use `hv ui at-point` or
   coordinates from a screenshot.
-- **Browsers:** their chrome repeats names (Firefox: "Close" on menu bar and
-  tab strip): give `--role` and `--window`, or use coordinates from the
-  candidates a refused click lists.
-- Menu items are exposed **without opening the menu** — `hv ui find --session <uuid> --name "Save As..."`
-  works directly.
-- Qt apps need `QT_ACCESSIBILITY=1`, Electron apps `--force-renderer-accessibility`
-  (set via `hv spawn`'s environment). An app with no tree is reported clearly —
-  fall back to pixel clicks for those.
-- Password-role element values always read as `[redacted]`.
+- Browsers, menus, Qt and Electron apps, password fields:
+  [references/gui.md](references/gui.md#more-on-the-tree).
 
-When the tree can't help, cut round-trips these ways:
-
-- **For bulk or data work, prefer the programmatic path.** Building a file and
-  opening it beats typing into a GUI. To populate a spreadsheet, write the
-  `.csv`/`.ods` with `hv file put` (or generate it with an `hv exec` script, or a
-  headless `soffice` macro) and open that — seconds, not minutes. Reserve
-  screen+input for genuinely interactive UI.
-
-- **Don't guess app names — discover them.** `hv apps list` enumerates the
-  system's launcher registry (freedesktop `.desktop` entries on Linux; Start
-  Menu / App Paths / AppX on Windows) — only things a user could launch, with
-  a ready-to-use launch command. Asked for "a drawing app" with no name given?
-  Two calls, no `exec which` probing loop:
-
-  ```sh
-  hv apps list --session <uuid> --filter draw --json      # -> launch.spawn_argv
-  hv spawn --session <uuid> --program -- /usr/bin/libreoffice --draw
-  ```
-
-  Feed `launch.spawn_argv` to `hv spawn --session <uuid> --program` verbatim (first token is the
-  program, the rest are args). `--filter` matches name + program basename;
-  `--category Graphics|Office|…` finds candidates by role (Linux). Listed
-  doesn't guarantee launchable (licensing/GPU may block); absent from the list
-  is a strong signal it isn't installed. Spawning a Windows `appx` entry
-  returns the launcher's pid, not the app's — confirm with `hv window list`.
-
-- **Launch a GUI app with `hv spawn`** — it runs in the user's desktop session and
-  appears on their display automatically (`DISPLAY`/`XAUTHORITY` are injected for
-  you; no `/proc` digging needed). Wait for its window in the same call (section
-  3; 4.3.27.0+ waits up to 5 s for a `--program` window):
-
-  ```sh
-  hv spawn --session <uuid> --wait window:calc --wait-timeout-ms 15000 --observe tree -- soffice --calc
-  ```
-
-- **Type into a search or autocomplete box slowly, and wait for the text.** The
-  box can swallow a burst of keystrokes after the first one while it fetches
-  suggestions, so a fast `hv input type` loses characters. Pace it and confirm:
-
-  ```sh
-  hv input type --session <uuid> --text "quarterly report" --delay-ms 30 --wait text:"quarterly report"
-  ```
-
-  For long text, paste it through the clipboard instead (next item).
-
-- **Enter a lot of text via the clipboard,** not per-keystroke typing:
-
-  ```sh
-  cat data.tsv | hv clipboard set --session <uuid> --stdin
-  hv input key --session <uuid> --key v --modifiers ctrl    # Ctrl+V to paste
-  ```
-
-- **Read state back by copying it,** instead of screenshotting to verify:
-
-  ```sh
-  hv input key --session <uuid> --key a --modifiers ctrl    # select all
-  hv input key --session <uuid> --key c --modifiers ctrl    # copy
-  hv clipboard get --session <uuid>                         # now assert on the text
-  ```
-
-**Two paste traps to watch for:**
-1. Pasting while a cell/field is in **edit mode** dumps the *entire* clipboard into
-   that one cell. Make sure the target is selected (not being edited) first.
-2. A plain-text paste into a spreadsheet pops a **Text Import** dialog you must
-   confirm (`hv input key --session <uuid> --key Return`) before the data lands.
+When the tree can't help — bulk data, finding an app to launch, a search box
+that drops keys, entering or reading text through the clipboard, paste traps —
+see [references/gui.md](references/gui.md#when-the-tree-cant-help). In short: build
+a file and open it rather than typing data into a GUI, and find apps with
+`hv apps list --session <uuid> --filter <word> --json`, then feed an entry's
+`launch.spawn_argv` to `hv spawn --session <uuid> --program` verbatim.
 
 **Say why, where it isn't obvious.** Add `--intent` to a screenshot to say what
 you expect to see (`"expect File menu open"`), and to an `exec` when the
@@ -380,92 +315,21 @@ The note is recorded on the session's action log and shown to the people who own
 the system; it never reaches the remote machine. It is optional everywhere, and
 is capped at 500 characters.
 
-**Narrate on their screen, when someone is watching.** `--intent` speaks to the
-system's owners in the log; `--say` speaks to the person at the desk, right now.
-Action commands take `--say "<text>"` to show a short caption in a
-HyperView-branded narration bar on the remote screen — one slot, replaced in
-place, like subtitles:
+**Narrate on their screen** when someone is watching: `--say "<text>"` on an
+action, or `hv say` — when, how and the mechanics:
+[references/gui.md](references/gui.md#narrate-on-their-screen).
 
-```sh
-hv input click --session <uuid> --element Save --say "Once the values are filled in, clicking Save"
-hv exec --session <uuid> --say "Checking your network configuration" -- ip addr
-hv say --session <uuid> --sticky "Installing the printer driver — takes about a minute"
-hv say --session <uuid> --clear
-```
-
-Narrate in **attended** sessions — someone at the desk or watching a viewer —
-and skip it on unattended automation boxes. Write ≤200 characters, present
-tense, addressed to the person ("Opening your printer settings"), not
-commentary about yourself. Consequential or invisible actions (exec, file
-writes, spawns, window closes) deserve a `--say`; rapid-fire reads do not —
-put one sticky `hv say` phase note up instead ("Reviewing your config files"),
-and `hv say --session <uuid> --clear` when the work is done. `--say-sticky` keeps a ride-along
-caption up through a long operation; `--say-position` hints placement, but the
-person can drag the bar and their spot wins.
-
-Mechanics: needs the `ui.notify` capability (view-only class — narrating while
-observing is fine) and server/DesktopAgent **4.3.1.0+**. Older servers still
-perform the action and report `message_displayed: false`; `hv say` exits 78.
-Narration is best-effort — a message that cannot render never fails its
-action. The bar is left out of your screenshots by default on every platform
-(`hv screenshot --session <uuid> --include-narration` keeps it in, server 4.3.28.0+), but it
-DOES appear in `hv ui tree` output as a panel named "HyperView Assistant";
-ignore it there. GNOME's top bar and menus are in the tree too, as app `gnome-shell`. A sticky message auto-clears after 10 idle minutes, so a
-crashed run doesn't leave stale text on someone's screen.
-
-### Press and release
-
-A click, a drag and a key are each one complete press-and-release. When the
-task needs a modifier held for a click, a button held while you look, or a key
-held across several calls, split them (server **4.3.26.0+**; older systems
-exit 78):
-
-```sh
-# shift-click: the modifier is held for this one click
-hv input click --session <uuid> --element A1 --modifiers shift
-
-# drag with the button held: look before you let go
-hv input mouse-down --session <uuid> --display <id> --x 100 --y 200
-hv input move       --session <uuid> --display <id> --x 400 --y 200
-hv screenshot --session <uuid>
-hv input mouse-up --session <uuid>
-
-# hold shift across keys: extend a selection five rows
-hv input key-down --session <uuid> --key shift
-for i in 1 2 3 4 5; do hv input key --session <uuid> --key Down; done
-hv input key-up   --session <uuid> --key shift
-```
-
-- **Held state is per machine**, not per session: every session and person on
-  the system shares it.
-- **The human always wins.** If someone at the machine (or in a viewer)
-  releases what you hold, your next input is not sent and exits 1 with
-  `ERR_AUTOMATION_INPUT_WAS_RELEASED`. **Check the state with `hv window list`
-  and repeat from the press.** With `reason: timeout` the hold outlived `--timeout-ms` (default
-  120000, max 300000; every mouse/keyboard call restarts it) — send a longer one.
-- **Run `hv input release-all` when the run ends** or whenever you do not know
-  what is held. It needs no capability and prints what it released.
-- **A held letter auto-repeats on Linux, not on Windows.** `--hold-ms N` on
-  `hv input key` holds a chord for N ms (≤10000) in one call.
-
-`--key` on key-down/key-up is one name (`shift`, `ctrl`, `Return`, `a`), never a
-chord. mouse-down/mouse-up take `--display/--x/--y` together or not at all
-(without them they act where the pointer is). Over MCP these are
-`input_mouse_down|mouse_up|key_down|key_up|release_all` in the `hold` toolset.
+**Press and release.** A modifier held for a click, a mouse button held while
+you look, a key held across calls (`hv input mouse-down|mouse-up|key-down|key-up|release-all`,
+server 4.3.26.0+): [references/gui.md](references/gui.md#press-and-release).
 
 ## What you can do
 
-- **Screen & input** — `hv screenshot --session <uuid> [--no-cursor]`, `hv input click|type|key|scroll|drag|move` (key names are forgiving: `enter`, `esc`, `del`, `pgdn`, `f5`, any casing all parse); `hv input mouse-down|mouse-up|key-down|key-up|release-all` hold input across calls
-- **Wait & observe** — `--wait <predicate> --observe <target>` on input, `clipboard set`, `exec`, `spawn` and window control acts and verifies in one call; `hv wait` runs it alone
-- **UI elements** — `hv ui find|tree|get-text` reads the accessibility tree (forgiving name match, `--exact` to opt out); `hv input click --session <uuid> --element NAME` clicks by name
-- **Shell** — `hv exec --session <uuid> -- <cmd>` (command), `hv exec --session <uuid> --program -- <prog> [args…]` (no shell, exact argv — best for quoted/multi-token payloads), `hv exec --session <uuid> --language <lang> --script …` (script); `hv spawn …` backgrounds the same three modes
-- **Apps** — `hv apps list --session <uuid> [--filter S] [--category C]` discovers what's launchable (launcher registry, not package noise); each entry's `launch.spawn_argv` feeds `hv spawn --session <uuid> --program` verbatim
-- **Files** — `hv file put|get|list|stat|copy|move|delete|mkdir|append`
-- **Inspect** — `hv process list|get`, `hv window list|get|focus|move|resize|minimize|maximize|restore|close`, `hv clipboard get|set`
-- **Narrate** — `hv say --session <uuid> "<text>" [--sticky] [--position <anchor>]` shows a note on the remote screen, `hv say --session <uuid> --clear` removes it; action commands take `--say "<text>"` to caption themselves
-- **Desktop session** — `hv desktop login|logout|lock|unlock` controls the *remote* interactive session: `unlock --password-stdin` clears a locked session for the logged-in user (no username), `login` starts one from the login screen. This is distinct from `hv auth login`, which logs the CLI in to the console.
-
-Full reference: [references/commands.md](references/commands.md).
+Every command group and its flags — screen and input, wait/observe, `hv ui`,
+`hv exec`/`spawn` (command, `--program` and `--script` modes), `hv apps`,
+`hv file`, `hv window`/`process`/`clipboard`, `hv say`, `hv desktop` — is in
+[references/commands.md](references/commands.md). `hv desktop login|unlock`
+drives the *remote* desktop session; `hv auth login` logs the CLI in.
 Runnable example: [templates/act-and-verify.sh](templates/act-and-verify.sh).
 
 ## When the system does not answer
