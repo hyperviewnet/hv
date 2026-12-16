@@ -23,7 +23,7 @@
       "registryType": "mcpb",
       "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-linux-amd64.mcpb",
       "version": "0.7.8",
-      "fileSha256": "251f16ff002ef8bc7d484d83bb8324f197b8bd8a3e84ba38b6cb87db95a271d3",
+      "fileSha256": "226bfaebe645a70b1ab6392ba7e1ab550d2b5891199e0891c4bffe0f28b94429",
       "transport": {
         "type": "stdio"
       },
@@ -45,7 +45,7 @@
       "registryType": "mcpb",
       "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-linux-arm64.mcpb",
       "version": "0.7.8",
-      "fileSha256": "23e61d4f26c0bfab84a928ccc30232cda72ca81d33246aeeab555a5a63febfcf",
+      "fileSha256": "6dd966fb6e1fd4ae14ef7d064565d34bcaa2b60490c424958f7a602f376d4508",
       "transport": {
         "type": "stdio"
       },
@@ -67,7 +67,7 @@
       "registryType": "mcpb",
       "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-windows-amd64.mcpb",
       "version": "0.7.8",
-      "fileSha256": "06f7398d6046e0c017f952e6becd6eecb6fbb4dd7cbc8cfd5bd9f0f3cd0c35d5",
+      "fileSha256": "76fb928c4c8b48a8d1b9ac842b75e4ece566c8c1f79a097a4b127bb448b192d0",
       "transport": {
         "type": "stdio"
       },
@@ -89,7 +89,7 @@
       "registryType": "mcpb",
       "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-windows-arm64.mcpb",
       "version": "0.7.8",
-      "fileSha256": "e6555285c1fcd6a1817959f2d87d3bdcf7544d755da1058ddf462244f3b07140",
+      "fileSha256": "1d58370d3873e64915dac6bc69ef0ad8bdead246dd66cbb7e1fd599c8a43ec1e",
       "transport": {
         "type": "stdio"
       },
@@ -111,7 +111,7 @@
       "registryType": "mcpb",
       "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-darwin-amd64.mcpb",
       "version": "0.7.8",
-      "fileSha256": "cf2fb322bd73840fcf9bb0754fdc2df63f5cf88df7a6adc6bf100a78926adefc",
+      "fileSha256": "04165de9e30ad7af80fc59f0fce3c8e8d59c62bd061a9a174ae8f8c3961a274f",
       "transport": {
         "type": "stdio"
       },
@@ -133,7 +133,7 @@
       "registryType": "mcpb",
       "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.8/hv-0.7.8-darwin-arm64.mcpb",
       "version": "0.7.8",
-      "fileSha256": "17e90fbb3e3c6747f78e9fc2f71626c9a43f784320edf9fb91ca3cdbd14eaaee",
+      "fileSha256": "c0965aeb027da54989c3ea90f7afc8a548a3751cf290a0ee3f092d5b5dac535c",
       "transport": {
         "type": "stdio"
       },
