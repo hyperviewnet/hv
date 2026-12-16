@@ -1,0 +1,161 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.hyperview/hv",
+  "title": "HyperView MCP",
+  "description": "AI agents work on a different Windows, Mac or Linux computer. You control what they can do there.",
+  "version": "0.7.7",
+  "websiteUrl": "https://hyperview.net/ai",
+  "repository": {
+    "url": "https://github.com/hyperviewnet/hv",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://hyperview.net/og/logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-linux-amd64.mcpb",
+      "version": "0.7.7",
+      "fileSha256": "e60b29c2fbcaa41347163df30bfed8de120547be39bc8dfbc81d57a375687bce",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HV_ACCOUNT_UUID",
+          "description": "The UUID of the HyperView account the API key belongs to.",
+          "isRequired": true
+        },
+        {
+          "name": "HV_API_KEY",
+          "description": "A HyperView API key. Create one in the HyperView console under AI Agents.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-linux-arm64.mcpb",
+      "version": "0.7.7",
+      "fileSha256": "9a5afd68815a4ccf65a539de8276adfe1a164b7a0d6cfb0b51d7ee241edfddc5",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HV_ACCOUNT_UUID",
+          "description": "The UUID of the HyperView account the API key belongs to.",
+          "isRequired": true
+        },
+        {
+          "name": "HV_API_KEY",
+          "description": "A HyperView API key. Create one in the HyperView console under AI Agents.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-windows-amd64.mcpb",
+      "version": "0.7.7",
+      "fileSha256": "2c0e4d20bbc63a5addcb1f7dbd17c9643c85f152fbd5221142bac87140958724",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HV_ACCOUNT_UUID",
+          "description": "The UUID of the HyperView account the API key belongs to.",
+          "isRequired": true
+        },
+        {
+          "name": "HV_API_KEY",
+          "description": "A HyperView API key. Create one in the HyperView console under AI Agents.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-windows-arm64.mcpb",
+      "version": "0.7.7",
+      "fileSha256": "882dee95ca5fa467b230a6cf0531ed2b76fb5b756cc43b60f5cb0ab92174e8a0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HV_ACCOUNT_UUID",
+          "description": "The UUID of the HyperView account the API key belongs to.",
+          "isRequired": true
+        },
+        {
+          "name": "HV_API_KEY",
+          "description": "A HyperView API key. Create one in the HyperView console under AI Agents.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-darwin-amd64.mcpb",
+      "version": "0.7.7",
+      "fileSha256": "d021a1d5469f410e83b1d687626624c8410870a05df899a45aaa485a3426bd05",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HV_ACCOUNT_UUID",
+          "description": "The UUID of the HyperView account the API key belongs to.",
+          "isRequired": true
+        },
+        {
+          "name": "HV_API_KEY",
+          "description": "A HyperView API key. Create one in the HyperView console under AI Agents.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/hyperviewnet/hv/releases/download/v0.7.7/hv-0.7.7-darwin-arm64.mcpb",
+      "version": "0.7.7",
+      "fileSha256": "916127651a4bab72b183cefd63d97d3d0667dd92a882039248cf7cad8a9a8c3f",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HV_ACCOUNT_UUID",
+          "description": "The UUID of the HyperView account the API key belongs to.",
+          "isRequired": true
+        },
+        {
+          "name": "HV_API_KEY",
+          "description": "A HyperView API key. Create one in the HyperView console under AI Agents.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://console.hyperview.net/api/mcp"
+    }
+  ]
+}
