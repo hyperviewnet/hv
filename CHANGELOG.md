@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.13
+
+- **New MCP tool `session_end` (core)** ends a session, as `hv session end` does, for every agent on the key. Call it when the work is done, or when the task has changed. From `hv mcp serve` and the console's hosted MCP alike; `core` is now 28 tools.
+- **The MCP tool `session_ensure` no longer takes `new`.** It only opens or reuses a session. When it answers `task_differs: true`, call `session_end`, then `session_ensure` with the new task. `hv session start --new` is unchanged.
+- **The MCP tools `input_type`, `input_key` and `input_key_down` no longer take `allow_secure`.** A focused password field refuses typing, and the error now tells the assistant to ask the person to type it. `hv input --allow-secure` is unchanged.
+
 ## v0.7.12
 
 - **`hv mcp install --client=cline` calls the client "Cline"**, no longer "Cline (VS Code)": the settings file it writes is shared by Cline's IDE extension and its CLI.

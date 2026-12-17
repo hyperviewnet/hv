@@ -24,11 +24,14 @@ installing the HyperView server on an end user's machine.
 - **Otherwise, if HyperView MCP tools are offered** (`session_ensure`,
   `screenshot`, `exec`, …): use the tools, and do not install hv unless the
   user asks. The guidance below still applies; map the names:
-  `hv session start` → `session_ensure`,
+  `hv session start` → `session_ensure`, `hv session end` → `session_end`,
   `hv systems list` → `systems_find` (no name lists them all),
   `hv input click` → `input_click`, `hv ui find` → `ui_find`,
   `hv file put` → `file_put`. Flags are arguments: `--wait` → `wait`,
   `--observe` → `observe`, `--session <uuid>` → `session`, `--task` → `task`.
+  Two flags have no argument. For `--new`, call `session_end`, then
+  `session_ensure` with the new task. For `--allow-secure`, ask the person to
+  type the password themselves.
   Provisioning, support links, held input and file listing need hv.
 - **Neither:** tell the user to sign in to the HyperView server in their
   client's MCP settings, or to install hv and run `hv auth login`.

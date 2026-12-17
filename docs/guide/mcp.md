@@ -30,7 +30,7 @@ TOOLSETS. The whole tool list is re-sent to the model on every request, so
 client config):
 
 ```
-core        the 27 tools a task normally needs
+core        the 28 tools a task normally needs
 files       file append, copy, delete, list, mkdir, move, stat
 windows     window close, get, maximize, minimize, move, resize, restore
 scripts     exec_program, exec_script, spawn_program, spawn_script
