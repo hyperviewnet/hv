@@ -11,6 +11,7 @@ hv desktop login [flags]
 ```
       --approval-reason string   with --request-approval: why you need to run this, shown verbatim to whoever decides (max 500 chars)
       --domain string            Windows domain (optional; local account if omitted)
+      --force                    log out another user who is logged in, then log in (Linux only; can take about 45 s)
   -h, --help                     help for login
       --intent string            free-text note recorded on the session's action log — shown to reviewers as your stated claim about this call
       --password string          password (INSECURE: prefer --password-stdin)

@@ -371,7 +371,7 @@ session, so they outlive one. Full guidance: `hv guide approvals`.
 
 | Command | Purpose |
 | --- | --- |
-| `hv desktop login --session <uuid> --username <u> --password-stdin [--domain …]` | Log a user into the remote interactive session from the login screen (a same-user login also unlocks, kept for back-compat). `user_session_active`: that user already has a desktop session; none was started. |
+| `hv desktop login --session <uuid> --username <u> --password-stdin [--domain …] [--force]` | Log a user into the remote interactive session from the login screen (a same-user login also unlocks, kept for back-compat). `user_session_active`: that user already has a desktop session; none was started. `--force` (Linux only) logs out another user who is logged in, then logs in; it can take about 45 s. |
 | `hv desktop logout --session <uuid> [--force]` | Log the current user out of the remote session. |
 | `hv desktop lock` | Lock the remote interactive session. |
 | `hv desktop unlock --session <uuid> --password-stdin` | Validate the password and clear the lock for the **currently logged-in** user. No `--username` — it never switches users or starts a session. `no_change=true` when not locked; fails when nobody is logged in. |

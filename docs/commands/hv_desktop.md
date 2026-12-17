@@ -7,7 +7,7 @@ Log in/out and lock the interactive session on a remote system
 Drive the remote machine's interactive (desktop) session.
 
 ```
-hv desktop login --session <uuid>  --username alice --password-stdin [--domain CORP]
+hv desktop login --session <uuid>  --username alice --password-stdin [--domain CORP] [--force]
 hv desktop logout --session <uuid> [--force]
 hv desktop lock --session <uuid>
 hv desktop unlock --session <uuid> --password-stdin
@@ -21,6 +21,8 @@ Reason user_session_active: that user already has a desktop session of
 their own; no second session was started.
 On Linux, login only works on HyperView-owned-display boxes; a box where a
 display manager (GDM) owns the console rejects login.
+login --force (Linux only) logs out another user who is logged in, then logs
+in; viewers of that user's session are asked first, so it can take about 45 s.
 
 This is NOT 'hv auth' (which logs the CLI in to the console).
 

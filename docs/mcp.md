@@ -109,7 +109,13 @@ The second form writes the choice into the client's config:
 - **Clicking by name.** `input_click` takes `element`, `role`, `app` and `exact` as an alternative to `display_id`, `x` and `y`, as the CLI does.
 - **Narration.** An action tool's `say` is the caption text alone; position and sticky are options of the `say` tool.
 - **Upgrades.** The `session_ensure` tool checks whether a newer `hv` is available, as `hv session start` does. When it says one is, run the `upgrade` tool (or `hv upgrade`) before anything else.
-- **Annotations.** Every tool carries MCP annotations (read-only, destructive, idempotent). Clients that gate approvals on them, such as Claude.ai and Claude Desktop, can auto-approve the 13 read-only core tools instead of asking per call.
+- **Annotations.** Every tool carries four MCP hints:
+  - `readOnlyHint`: the tool only reads.
+  - `destructiveHint`: the tool can delete, overwrite or send something. This includes clicking, typing, pressing keys and dragging, because a click can press Delete or Send.
+  - `idempotentHint`: calling it again with the same arguments changes nothing more.
+  - `openWorldHint`: the tool can reach anything the remote computer can, including the internet. This is true for the tools that run commands and programs, and for clicking, typing, pressing keys and dragging.
+
+  Clients that gate approvals on the hints, such as Claude.ai and Claude Desktop, can auto-approve the 13 read-only core tools instead of asking per call. Some apps, such as Codex, ask before each destructive tool.
 - **Shutdown.** On SIGINT or SIGTERM, tool calls in progress finish, then the server exits 0.
 
 ## Other clients

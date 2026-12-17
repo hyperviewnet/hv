@@ -220,7 +220,7 @@ hv window resize --session <uuid> <window-id> --width W --height H
 system.auth (drive the remote machine's interactive session — NOT 'hv auth'):
 
 ```
-hv desktop login --session <uuid> --username U --password-stdin [--domain D]  # from the login screen
+hv desktop login --session <uuid> --username U --password-stdin [--domain D] [--force]  # from the login screen
 hv desktop logout --session <uuid> [--force]
 hv desktop lock --session <uuid>
 hv desktop unlock --session <uuid> --password-stdin   # clear the lock for the logged-in user (no --username)

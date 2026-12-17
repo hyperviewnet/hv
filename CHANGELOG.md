@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.12
+
+- **`hv mcp install --client=cline` calls the client "Cline"**, no longer "Cline (VS Code)": the settings file it writes is shared by Cline's IDE extension and its CLI.
+- **The MCP tools' hints now say what a tool can really do.** Clicking, typing, pressing or holding a key, holding or releasing a mouse button, dragging, setting the clipboard and copying a file are marked destructive, because a click can press Delete or Send and a copy can overwrite a file. The tools that run commands or programs, click, type, press or hold keys, use mouse buttons or drag are marked open-world, because they can reach anything the remote computer can. An app that asks before destructive tools, such as Codex, may now ask before each click or key press. What the tools do is unchanged.
+- **`hv desktop login --force`** logs out another user who is logged in, then logs in (Linux only; Windows and macOS are unchanged). Viewers of that user's session are asked first, so the call can take about 45 s, and hv waits up to 90 s for it. `--dry-run` and `--request-approval` carry the flag, and `hv approvals` shows a `Force:` line for a forced login or logout. The MCP tool `desktop_login` takes `force` (default false) and is now marked destructive.
+
 ## v0.7.11
 
 - **Every MCP tool has a title**, a short display name such as "Take a screenshot" for `screenshot` or "Run a command" for `exec`, sent both as the tool's `title` and as `annotations.title`, from `hv mcp serve` and the console's hosted MCP alike. The Claude directory requires one on every tool. Tool names, descriptions, arguments and the read-only, destructive, idempotent and open-world hints are unchanged.
