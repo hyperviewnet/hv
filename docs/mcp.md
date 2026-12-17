@@ -26,7 +26,7 @@ hv mcp install --client=<name>
 | `cursor` | `~/.cursor/mcp.json` | `./.cursor/mcp.json` |
 | `antigravity` | `~/.gemini/config/mcp_config.json` | not supported |
 | `windsurf` | `~/.codeium/windsurf/mcp_config.json` | not supported |
-| `cline` | `~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json`, the Linux location. On macOS and Windows, run it with `--print` and add the entry in Cline's MCP settings yourself. | not supported |
+| `cline` | `~/.cline/data/settings/cline_mcp_settings.json` on every system, shared by Cline's IDE extension and its CLI | not supported |
 
 `--print` shows the file it would write and what it would write, and changes nothing. For Claude Desktop, quit and reopen the app afterwards; the HyperView tools appear under the tools icon in the chat box. For Codex, start a new Codex session, then check with `codex mcp list`. For Antigravity CLI, start a new session, then check with `agy mcp list`. A headless run (`agy -p`) refuses MCP tools unless they are allowed: add `"mcp(hyperview/*)"` to `permissions.allow` in `~/.gemini/antigravity-cli/settings.json`.
 

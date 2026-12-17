@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.11
+
+- **Every MCP tool has a title**, a short display name such as "Take a screenshot" for `screenshot` or "Run a command" for `exec`, sent both as the tool's `title` and as `annotations.title`, from `hv mcp serve` and the console's hosted MCP alike. The Claude directory requires one on every tool. Tool names, descriptions, arguments and the read-only, destructive, idempotent and open-world hints are unchanged.
+- **`hv mcp install --client=cline` writes `~/.cline/data/settings/cline_mcp_settings.json` on every system**, the file Cline's IDE extension and its CLI now share. It wrote the VS Code extension's old Linux location before, and on macOS and Windows you had to use `--print` and add the entry yourself. An entry left in the old file is not moved: run the install again, and remove the old entry by hand if you like.
+
 ## v0.7.10
 
 - The checksums of the MCP bundles in the MCP Registry match the downloads again. In 0.7.9 they did not, so an app that checks them refused to install hv from the registry.
