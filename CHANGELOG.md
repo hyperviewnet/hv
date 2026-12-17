@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.10
+
+- The checksums of the MCP bundles in the MCP Registry match the downloads again. In 0.7.9 they did not, so an app that checks them refused to install hv from the registry.
+
 ## v0.7.9
 
 - **The MCP tool `systems_find` lists every system the key reaches when called without `name_or_uuid`** (or with `""`), so an assistant can answer "which computers can I use?". It returns `{"systems": [...], "total": N, "truncated": bool}`, online systems first, then by host name, at most 50 rows; `folder_uuid` and `online_only` still filter. A key that reaches nothing gets an empty list and a hint, not an error. A name that matches several systems returns `candidates` in the same order and with the same 50-row limit, plus `total` and `truncated`. A uuid, a single match and a name with no match work as before. The console's hosted MCP endpoint behaves the same.
