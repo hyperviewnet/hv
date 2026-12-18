@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.16
+
+- **The MCP tool `apps_list` no longer points to `spawn_program`**, which the core tool set and the console's hosted MCP do not offer: it now says to quote an app's `launch.spawn_argv` into one `spawn` command (a macOS `.app` path: `open "<path>"`), and `spawn_program` says it takes a `launch.spawn_argv` as is. An `approvals_request` refused with `ERR_APPROVAL_NOT_REQUIRED` now ends with the next step (no approval is needed; make the call), from `hv mcp serve` and as `next` from the hosted MCP alike.
+
 ## v0.7.15
 
 - **The texts hv gives an AI assume every call is allowed, and a refusal says what to do next.** The console's policy decides what needs permission, so no tool description, skill, guide topic, help text or printed hint tells the AI any more to check its capabilities first, to ask for an approval in advance or to plan around one; ChatGPT's safety check read the old wording as instructions to itself and stopped a chat. Instead, an `ERR_AUTOMATION_APPROVAL_REQUIRED` or `ERR_AUTOMATION_CAPABILITY_DENIED` tool error now ends with the next step, from `hv mcp serve` and as `next` from the console's hosted MCP alike, and `session_ensure` blocked by `session.open` answers the same way instead of with `hv` command syntax. New descriptions for the MCP tools `session_ensure`, `session_end`, `capabilities_check` and `approvals_request` (which loses its example). `hv capabilities check` and `hv inspect` no longer print a `Request with: hv approvals request` hint, a reused session's stderr note says it keeps working for a new task, and the exit-9 message adds: if the session was opened for another task, start it again with `--new` before requesting, since the approver reads the session's task. What the commands and tools do is unchanged.
