@@ -30,8 +30,9 @@ installing the HyperView server on an end user's machine.
   `hv file put` → `file_put`. Flags are arguments: `--wait` → `wait`,
   `--observe` → `observe`, `--session <uuid>` → `session`, `--task` → `task`.
   Two flags have no argument. For `--new`, call `session_end`, then
-  `session_ensure` with the new task. For `--allow-secure`, ask the person to
-  type the password themselves.
+  `session_ensure` with the new task; over MCP this is only needed before
+  asking for an approval. For `--allow-secure`, ask the person to type the
+  password themselves.
   Provisioning, support links, held input and file listing need hv.
 - **Neither:** tell the user to sign in to the HyperView server in their
   client's MCP settings, or to install hv and run `hv auth login`.

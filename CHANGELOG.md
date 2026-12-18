@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.14
+
+- **New MCP tool `screen_show` (core)** shows the person the remote screen in the chat, in apps that support MCP Apps (a page the app draws inline); the assistant gets the same picture. `screenshot` stays the tool for the assistant's own look. From `hv mcp serve` and the console's hosted MCP alike; `core` is now 29 tools.
+- **The MCP tools `session_ensure` and `session_end` now say to keep using the open session** when the task has changed, and to end it and open a new one only before asking for an approval. An idle session ends by itself. `hv session start --new` is unchanged.
+
 ## v0.7.13
 
 - **New MCP tool `session_end` (core)** ends a session, as `hv session end` does, for every agent on the key. Call it when the work is done, or when the task has changed. From `hv mcp serve` and the console's hosted MCP alike; `core` is now 28 tools.

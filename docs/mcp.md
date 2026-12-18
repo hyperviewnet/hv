@@ -77,7 +77,7 @@ The client sends the whole tool list to the model on every request. `--toolsets`
 
 | Set | Tools |
 |---|---|
-| `core` | the 28 tools a task normally needs |
+| `core` | the 29 tools a task normally needs |
 | `files` | file append, copy, delete, list, mkdir, move, stat |
 | `windows` | window close, get, maximize, minimize, move, resize, restore |
 | `scripts` | exec_program, exec_script, spawn_program, spawn_script |
@@ -104,7 +104,7 @@ The second form writes the choice into the client's config:
 ## How the tools behave
 
 - **Same results as the CLI.** Errors map the same way as the CLI's exit codes. A gated capability needs an approval in the same way: see [Permissions and approvals](permissions.md).
-- **Images.** A capture (the `screenshot` tool, or an observe of a window or the screen) comes back as an MCP image block, not as base64 inside the text. The JSON beside it still carries `width`, `height`, `display_id`, `byte_size`, `captured_at` and the wait outcome.
+- **Images.** A capture (the `screenshot` tool, or an observe of a window or the screen) comes back as an MCP image block, not as base64 inside the text. The JSON beside it still carries `width`, `height`, `display_id`, `byte_size`, `captured_at` and the wait outcome. `screen_show` takes the same picture and also shows it to the person in the chat, in apps that support MCP Apps.
 - **Wait and observe.** The action tools take the same wait and observe expressions as the CLI flags, as strings: `wait: "window:Save As"`, `observe: "tree"`, plus `wait_app`, `wait_timeout_ms`, `wait_max_depth` and `observe_max_depth`. The standalone `wait` tool also takes `wait_exact`, `observe_exact`, `settle`, `settle_timeout_ms`, `display_id` and the image format, width and height. `hv guide wait` describes the expressions.
 - **Clicking by name.** `input_click` takes `element`, `role`, `app` and `exact` as an alternative to `display_id`, `x` and `y`, as the CLI does.
 - **Narration.** An action tool's `say` is the caption text alone; position and sticky are options of the `say` tool.
@@ -115,7 +115,7 @@ The second form writes the choice into the client's config:
   - `idempotentHint`: calling it again with the same arguments changes nothing more.
   - `openWorldHint`: the tool can reach anything the remote computer can, including the internet. This is true for the tools that run commands and programs, and for clicking, typing, pressing keys and dragging.
 
-  Clients that gate approvals on the hints, such as Claude.ai and Claude Desktop, can auto-approve the 13 read-only core tools instead of asking per call. Some apps, such as Codex, ask before each destructive tool.
+  Clients that gate approvals on the hints, such as Claude.ai and Claude Desktop, can auto-approve the 15 read-only core tools instead of asking per call. Some apps, such as Codex, ask before each destructive tool.
 - **Shutdown.** On SIGINT or SIGTERM, tool calls in progress finish, then the server exits 0.
 
 ## Other clients
@@ -131,6 +131,8 @@ You do not need `hv` for Claude.ai, Gemini or ChatGPT (ChatGPT on the plans that
 1. Add `https://console.hyperview.net/api/mcp` (your console's address followed by `/api/mcp`) to the assistant as a custom connector.
 2. Sign in to the console when the assistant asks.
 3. On the approval page, choose a connector key or let the console create one, and approve. A new key reaches the systems and folders you own and asks for approval on risky actions.
+
+The Gemini app doesn't pass screenshots to its model, so there it can run commands and read windows but can't see the screen.
 
 Screenshots, UI trees, clipboard and file contents returned by the tools pass through the assistant vendor; creating a connector key is the opt-in to that. **Re-key** on a connector key disconnects every assistant.
 

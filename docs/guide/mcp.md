@@ -22,7 +22,8 @@ element/role/app/exact as an alternative to display_id/x/y, as the CLI does.
 IMAGES. A capture — the screenshot tool, or an observe of window/screen —
 comes back as an MCP image block, not as base64 inside the text. The JSON
 beside it still carries width, height, display_id, byte_size, captured_at
-and the wait outcome.
+and the wait outcome. screen_show takes the same picture and also shows it to
+the person in the chat, in apps that support MCP Apps.
 
 TOOLSETS. The whole tool list is re-sent to the model on every request, so
 'hv mcp serve --toolsets &lt;list&gt;' offers only the sets you name (default core,
@@ -30,7 +31,7 @@ TOOLSETS. The whole tool list is re-sent to the model on every request, so
 client config):
 
 ```
-core        the 28 tools a task normally needs
+core        the 29 tools a task normally needs
 files       file append, copy, delete, list, mkdir, move, stat
 windows     window close, get, maximize, minimize, move, resize, restore
 scripts     exec_program, exec_script, spawn_program, spawn_script
