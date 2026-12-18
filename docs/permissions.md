@@ -53,7 +53,7 @@ When a command hits a rule, the exit code says which:
 | 3 | the capability is denied (or the credentials were rejected) |
 | 9 | the capability needs an approval; the call did not run |
 
-An agent should read `hv capabilities check` at the start of a task, not after a failure. If a command is denied, it should tell the user, not try again.
+The console decides when a call is made, so an agent has nothing to check first. `hv capabilities check` reports what a key may do, to answer the user or to read a refusal. If a command is denied, the agent should tell the user, not try again.
 
 Exit 3 with `ERR_AUTOMATION_OS_PERMISSION_MISSING` is something else: the operating system of the computer (macOS privacy settings, a Wayland portal) is blocking HyperView. It is not a HyperView rule, and trying another way hits the same block. A person at the computer has to change the setting the error names. `hv session start` and `hv inspect` show these OS permissions up front.
 
@@ -72,7 +72,7 @@ hv exec --session <uuid> -- ./build.sh                 # the same command again
 ```
 
 - The request shows up under Approvals in the console and in email.
-- `--request-approval` exits 9 either way: it asks, it does not run the call. When the call is already allowed, the flag does nothing, so it is always safe to pass.
+- Pass `--request-approval` when you run a blocked call again. It still exits 9: it asks, it does not run the call.
 - After approval, run the **same** command again. Change one character and it is a different call, which needs its own approval.
 - It works for the commands that build a payload: `hv exec`, `hv spawn`, `hv file` writes, `hv clipboard set` and `hv desktop` login and unlock (the capabilities `shell.exec`, `shell.spawn`, `file.write`, `clipboard.write`, `system.auth`).
 
@@ -140,6 +140,6 @@ The approver chooses how wide the grant is, and can narrow or widen what was ask
 
 Every action is logged with the agent's stated reason.
 
-- `hv session start <system> --task "..."` states what the session is for, and is required. It is stored on the session, so the Guardian and anyone deciding an approval read it beside every action the session makes. A second `hv session start` on the same system returns the session already open there, which keeps its first task, and reviewers judge the calls against that task. When the task changes, `hv session start <system> --new --task "..."` ends the open session (for every agent using the key on that system) and opens a fresh one.
+- `hv session start <system> --task "..."` states what the session is for, and is required. It is stored on the session and shown to the people who own the system beside every action the session makes. A second `hv session start` on the same system returns the session already open there, which keeps its first task and keeps working when the task changes. `hv session start <system> --new --task "..."` ends the open session (for every agent using the key on that system) and opens a fresh one.
 - `--intent "..."` on a command says why that one call is made, where it isn't obvious: `hv screenshot --session <uuid> --intent "expect the Save As dialog open"`. It is recorded on the session's action log and shown to the people who own the system; it never reaches the computer itself. It is optional, and at most 500 characters.
 - `hv session actions <session-uuid>` prints the log of a session the current key opened: one row per call, oldest first, with the outcome (`ok`, `error` or `denied`) and the error code of anything that failed. `--outcome error` keeps only failures, `--all` reads to the end, `--json` gives every row in full.

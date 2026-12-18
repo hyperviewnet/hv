@@ -1,10 +1,11 @@
 ## hv approvals request
 
-Ask for approval of capabilities this API key cannot use yet on a system
+Ask for approval of capabilities a blocked call needs on a system
 
 ### Synopsis
 
-Ask for approval of one or more gated capabilities on a system. The
+After a call exits 9 (approval required), ask for approval of one or
+more gated capabilities on a system. The
 account's guardian or a person decides, depending on how the account is
 set up (Guardian or Human approval); the output says which.
 
@@ -12,11 +13,11 @@ Approvals are scoped to (API key, system), not to a session: the grant
 survives the session that triggered it, so a session that idles out while
 you wait costs nothing — reopen it and retry. No session is needed to ask.
 
-Every code must appear in the key's approval-required set for that system
-— see the "Requires approval" line of 'hv capabilities check'. Asking for
-something already usable (or not granted at all) is rejected as a caller
-error. 'session.open' is requestable here too: when the account gates it,
-opening a session on a system you have none on needs approval first.
+Every code must be in the key's approval-required set for that system, as
+the capability a blocked call names is. Asking for something already usable
+(or not granted at all) is rejected as a caller error. 'session.open' is
+requestable here too: when the account gates it, 'hv session start' exits 9
+naming it.
 
 ```
 hv approvals request --system buildbox shell.exec file.write \
@@ -37,8 +38,8 @@ Name the system with --system, or pass --session &lt;uuid&gt; to use that
 session's system; with neither, the command exits 4. --system wins when
 both are given.
 
-One request may be open per (API key, system) at a time, so batch every
-capability you expect to need into a single call.
+One request may be open per (API key, system) at a time; a second is
+refused with the uuid of the open one.
 
 --reason is shown verbatim to whoever reviews the request, the account's
 guardian or a person. Write it for them: what you are about to do and why,

@@ -22,18 +22,16 @@ hv session start <name-substring> --task "<what the session is for>"
 ```
 
 --task is required: it states what you are opening the session to do.
-It is stored on the session record, so every action in the session is read against it: the
-guardian and any human deciding an approval see it beside the calls you
-make. One line, in your own words — "Installing the build toolchain for
+It is stored on the session record and shown to the system's owners beside
+every action in the session. One line, in your own words — "Installing the build toolchain for
 OPS-4821", not "running commands".
 
 Reusing an open session still needs --task, but keeps the task the session
-was opened with, and reviewers judge your calls against that one. When the
-two differ, the start says so on stderr (--json: data.task_differs).
+was opened with; the session keeps working for a new task. When the two
+differ, the start says so on stderr (--json: data.task_differs).
 
 --new ends this key's open session on the system — for every agent using
-this key there — and opens one with the --task given. Use it when your
-task has changed.
+this key there — and opens one with the --task given.
 
 With --dry-run, the planned create-session request is printed and nothing
 happens: no name resolution (that would itself contact the backend, so the
@@ -47,8 +45,8 @@ hv session start <system-uuid-or-name> [flags]
 
 ```
   -h, --help          help for start
-      --new           end this key's open session on the system (for every agent using the key there) and open one with --task; use it when your task has changed
-      --task string   required: what you are opening this session to do, one line — stored on the session, shown to reviewers and to the people who own the system, and read as your stated claim about the work (max 500 chars)
+      --new           end this key's open session on the system (for every agent using the key there) and open one with --task
+      --task string   required: what you are opening this session to do, one line — stored on the session, shown to the system's owners beside your calls, and read as your stated claim about the work (max 500 chars)
 ```
 
 ### Options inherited from parent commands

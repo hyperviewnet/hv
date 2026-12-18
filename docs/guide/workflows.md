@@ -59,7 +59,8 @@ hv exec --session <uuid> --intent "checking the agent version before the upgrade
 ```
 
 The note is read as your own claim about the call: it lands on the session's
-action log, and on the approval row when the call has to be approved.
+action log, and on the approval row when a blocked call is re-run with
+--request-approval.
 
 Find and launch an app in two calls (no guessing with 'which'):
 

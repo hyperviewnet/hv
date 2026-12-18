@@ -13,14 +13,11 @@ survives the session that triggered it: if your session idles out while
 you wait for a decision, reopen it ('hv session start &lt;system&gt;') and
 retry — the approval is still good.
 
-You find out you are gated one of two ways:
+You find out when a call is blocked: any tool command exits 9
+(ERR_AUTOMATION_APPROVAL_REQUIRED) naming the capability.
 
-```
-1. Up front — 'hv capabilities check' lists them under "Requires
-   approval". Read this at the start of a task, not after a failure.
-2. On a blocked call — any tool command exits 9
-   (ERR_AUTOMATION_APPROVAL_REQUIRED) naming the capability.
-```
+If the session was opened for another task, start it again with --new and
+the current task before you request: the approver reads the session's task.
 
 PREFER A BOUND REQUEST. Re-run the blocked command with
 --request-approval and the CLI asks about that exact call: the approver
@@ -35,12 +32,13 @@ hv approvals wait <approval-uuid>              # blocks until decided
 hv exec --session <uuid> -- ./build.sh         # re-run the SAME command
 ```
 
---request-approval is inert when the call is allowed, so it is always safe
-to pass. It exits 9 either way: the call did not run.
+Pass --request-approval when you re-run a blocked call. It still exits 9:
+the call did not run.
 
 Bindable capabilities are shell.exec, shell.spawn, file.write,
 clipboard.write and system.auth — the commands that build a payload. For
-anything else, or when you genuinely need a whole capability, ask blanket:
+anything else, or to ask for a whole capability after a refusal, request
+by code:
 
 ```
 hv approvals request --system buildbox shell.exec file.write \
@@ -68,8 +66,7 @@ the only way the reviewer (the account's guardian or a person) sees what
 you are opening it for.
 
 One request per (key, system) at a time. A second returns
-ERR_APPROVAL_ALREADY_PENDING with the uuid of the open one — so batch a
-blanket request rather than tripping the gate call by call.
+ERR_APPROVAL_ALREADY_PENDING with the uuid of the open one: wait on that.
 
 The reason is shown verbatim to whoever reviews the request, the account's
 guardian or a person, below the actual call. Write it for them: what you

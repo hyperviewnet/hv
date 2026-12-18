@@ -23,10 +23,9 @@ hv session end <uuid>                # close a session
 ```
 
 --task is required at session start: one line, what you are there to do.
-It is stored on the session record, so the guardian and any human deciding
-an approval read it beside every action the session makes.
-A reused session keeps its first task and reviewers judge your calls
-against it; when your task changes, start with --new for a new session.
+It is stored on the session record and shown to the system's owners beside
+every action the session makes. A reused session keeps its first task and
+keeps working when your task changes; --new ends it and opens a fresh one.
 
 Take the uuid session start prints (--json: data.session_uuid) and pass
 --session &lt;uuid&gt; on every command; with no flag the command exits 4. Two

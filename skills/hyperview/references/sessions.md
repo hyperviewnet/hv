@@ -44,9 +44,9 @@ hv session end <session-uuid>                    # close it
   which is which.
 - Lost the uuid? `hv session start <system> --task "…"` again returns the session already
   open on that system for this key.
-- A reused session keeps its first task, and reviewers judge your calls against
-  it. When your task changes, `hv session start <system> --task "…" --new` ends
-  that session and opens one for the new task.
+- A reused session keeps its first task, and keeps working when your task
+  changes. `hv session start <system> --task "…" --new` ends that session and
+  opens a fresh one.
 - If a session has ended, the next command that names it exits 4
   (`ERR_AUTOMATION_SESSION_ENDED`) — run `hv session start` again and use the
   new uuid.
@@ -64,14 +64,13 @@ hv session end <session-uuid>                    # close it
 
 A key may be restricted to specific systems, and an account policy grants or denies
 capabilities (e.g. shell exec, file write, the `ui.read` accessibility-tree reads)
-per session. Check before relying on one:
+per key. The console decides when a call is made; there is nothing to check first.
+A refusal exiting 3 means the capability is not granted for this key — report it
+to the user; do not retry or look for another way to the same effect. Exit 9
+means it needs an approval: see `hv guide approvals`.
 
-```sh
-hv capabilities check --session <uuid>
-```
-
-A permission error means the capability is not granted for this key/session —
-report it to the user; do not retry.
+`hv capabilities check --session <uuid>` reports what a session may do, for
+answering the user or reading a refusal.
 
 ## Output for scripting
 

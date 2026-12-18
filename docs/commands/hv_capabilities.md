@@ -13,8 +13,9 @@ hv capabilities check --session <uuid>   — what's actually granted on a sessio
 
 The list output is the static catalog from the backend's CAPABILITY_REGISTRY
 (refreshed at CLI build time). 'check' calls the backend's per-session
-endpoint and groups capabilities into granted / requires approval / denied
-so an AI can branch on "can I do X here?" without trial-and-error.
+endpoint and groups capabilities into granted / requires approval / denied:
+a report of what the key may do, for answering the person or reading a
+refusal. The console decides when a call is made.
 
 ```
 hv capabilities [flags]

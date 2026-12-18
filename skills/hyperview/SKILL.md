@@ -30,9 +30,8 @@ installing the HyperView server on an end user's machine.
   `hv file put` → `file_put`. Flags are arguments: `--wait` → `wait`,
   `--observe` → `observe`, `--session <uuid>` → `session`, `--task` → `task`.
   Two flags have no argument. For `--new`, call `session_end`, then
-  `session_ensure` with the new task; over MCP this is only needed before
-  asking for an approval. For `--allow-secure`, ask the person to type the
-  password themselves.
+  `session_ensure` with the new task. For `--allow-secure`, ask the person to
+  type the password themselves.
   Provisioning, support links, held input and file listing need hv.
 - **Neither:** tell the user to sign in to the HyperView server in their
   client's MCP settings, or to install hv and run `hv auth login`.
@@ -75,10 +74,9 @@ and two uuids — keep track of which is which. Lost the uuid? Run
 open on that system.
 
 `--task` is required: what you are there to do. It is stored on the session
-record, so the guardian and anyone deciding an approval read your stated
-purpose beside every action the session makes. A reused session keeps its first
-task and reviewers judge your calls against it; when your task changes, start
-again with `--new` to open a session for the new task.
+record and shown to the system's owners beside every action the session makes.
+A reused session keeps its first task, and keeps working when your task
+changes.
 
 When `hv session start` (or the `session_ensure` tool) says a newer hv is
 available, run `hv upgrade` before doing anything else. It needs no credentials,
@@ -351,16 +349,18 @@ Runnable example: [templates/act-and-verify.sh](templates/act-and-verify.sh).
 
 ## Capabilities are policy-gated
 
-An account policy can grant or deny capabilities (shell exec, file write, etc.) per
-key/session. Check what a session may do:
+An account policy grants or denies capabilities (shell exec, file write, etc.)
+per key. The console decides when a call is made; there is nothing to check
+first. A refused call says what happened:
 
-```sh
-hv capabilities check --session <uuid>
-```
+- **Exit 3** (`ERR_AUTOMATION_CAPABILITY_DENIED`): this key may not do this.
+  Tell the user; don't look for another way to the same effect.
+- **Exit 9** (`ERR_AUTOMATION_APPROVAL_REQUIRED`): the call needs an approval —
+  see [Approvals](#approvals).
 
-The output has three states: `granted` (usable now), `approval_required` (see
-below), and `denied`. If a command returns a permission error, that capability
-isn't granted — tell the user rather than retrying blindly.
+`hv capabilities check --session <uuid>` reports what a session may do
+(`granted`, `approval_required`, `denied`), for answering the user or reading a
+refusal.
 
 **Exit 3 with `ERR_AUTOMATION_OS_PERMISSION_MISSING`** is different: the remote
 OS (macOS privacy settings, Wayland portal) is blocking HyperView — not a
@@ -376,12 +376,14 @@ by the account's capability policy: the account's guardian or a person must say
 yes first. An exact-call approval covers that one call; a capability approval
 covers every call until the grant expires. Each request's output says who is
 reviewing it. A tool call that hits the gate exits **9**
-and names the capability; `hv capabilities check` lists them under
-`approval_required` up front.
+and names the capability.
 
 Approvals belong to your **API key + the system**, not to a session — a grant
 survives the session that triggered it, so if yours idles out while you wait,
 reopen it and retry.
+
+If the session was opened for another task, start it again with `--new` and
+the current task before you request: the approver reads the session's task.
 
 Ask about the **exact call**, not the capability. Re-run the blocked command
 with `--request-approval` and the approver reads your real command line
@@ -395,9 +397,9 @@ hv exec --session <uuid> -- ./build.sh         # re-run the SAME command
 ```
 
 The flag works on `hv exec`, `spawn`, `file` writes, `clipboard set` and
-`desktop` auth, is inert when the call is allowed, and still exits 9 (the call
-did not run). For a whole capability, or when `hv session start` itself exits 9
-naming `session.open`, ask blanket instead:
+`desktop` auth: pass it when you re-run a blocked call. It still exits 9 (the
+call did not run). For a whole capability, or when `hv session start` itself
+exits 9 naming `session.open`, request by code instead:
 
 ```sh
 hv approvals request --system <name-or-uuid> shell.exec file.write \

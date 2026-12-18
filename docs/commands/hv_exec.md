@@ -93,7 +93,7 @@ hv exec [flags] -- <command> [args...]
       --output string            with --observe window/screen: destination file, or '-' for raw image bytes on stdout (default: a temp file whose path is printed)
       --poll duration            with --until-success: pause between attempts (default 5s)
       --program                  program mode: run argv after -- directly, no shell (first token is the program, the rest are args verbatim)
-      --request-approval         if the call is blocked by the approval gate, ask for approval of this exact call — the account's guardian or a person decides (exits 9; re-run the same command once approved)
+      --request-approval         pass it when you re-run a blocked call: asks for approval of this exact call — the account's guardian or a person decides (exits 9; re-run the same command once approved)
       --say string               Show this message on the remote screen while performing the action (needs ui.notify; ≤200 chars)
       --say-position string      with --say: screen anchor — top-left|top-center|top-right|bottom-left|bottom-center|bottom-right (default: keep the current one)
       --say-sticky               with --say: leave the message up until something replaces it or 'hv say --session <uuid> --clear' takes it down

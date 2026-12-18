@@ -14,9 +14,8 @@ Groups capabilities into three states:
                          the account's guardian or a person (policy mode
                          Guardian or Human approval). An exact-call
                          approval covers one call, a capability approval
-                         every call until it expires. Ask with
-                         'hv approvals request'; a tool call that hits the
-                         gate exits 9
+                         every call until it expires. A tool call that
+                         hits the gate exits 9
 - denied               : keys defined by the registry but not granted at all
 - risky_granted        : intersection of granted ∩ risky — usable-now
                          risky keys, so gated ones are NOT listed here

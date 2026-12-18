@@ -5,7 +5,7 @@ One page per `hv` command, generated from the command tree by `scripts/gen-docs.
 - [hv](hv.md) — HyperView command-line interface
   - [hv approvals](hv_approvals.md) — Request and track approval for gated capabilities
     - [hv approvals list](hv_approvals_list.md) — Show this API key's open requests and live grants on the session's system
-    - [hv approvals request](hv_approvals_request.md) — Ask for approval of capabilities this API key cannot use yet on a system
+    - [hv approvals request](hv_approvals_request.md) — Ask for approval of capabilities a blocked call needs on a system
     - [hv approvals status](hv_approvals_status.md) — Show one approval request (status is data — always exits 0)
     - [hv approvals wait](hv_approvals_wait.md) — Block until the request is decided, then exit on the verdict
   - [hv apps](hv_apps.md) — Discover launchable applications on a remote system

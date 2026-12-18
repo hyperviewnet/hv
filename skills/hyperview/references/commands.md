@@ -81,7 +81,7 @@ keys share the name (they are listed; pass the uuid).
 
 | Command | Purpose |
 | --- | --- |
-| `hv session start <system-uuid-or-name> --task TEXT` | Open a session, or return the one this key already has open there; prints its uuid (`--json`: `.data.session_uuid`). `--task` is required. `--task` states what you are opening it to do — stored on the session and read by the guardian and any human approver beside every action in it. Exits 9 naming `session.open` when the account gates opening sessions — request it, then start again. |
+| `hv session start <system-uuid-or-name> --task TEXT` | Open a session, or return the one this key already has open there; prints its uuid (`--json`: `.data.session_uuid`). `--task` is required. `--task` states what you are opening it to do — stored on the session and shown to the system's owners beside every action in it. Exits 9 naming `session.open` when the account gates opening sessions — request it, then start again. |
 | `hv session list` | List your open sessions. |
 | `hv session get <session-uuid>` | Details for one session. |
 | `hv session end <session-uuid>` | Close a session. |
@@ -267,8 +267,8 @@ until it exits 0 and exits 124 when `--for` runs out (not with `--wait`/`--obser
 the people who own the system — add it when the command's purpose wouldn't be
 clear to someone reading that log. Optional, capped at 500 characters, and it
 never reaches the remote machine. Every action command accepts it; only
-`screenshot` and `exec` have a reason to use it. It rides an approval request
-too, where it lands on the row the reviewer reads.
+`screenshot` and `exec` have a reason to use it. When a blocked call is re-run
+with `--request-approval`, it is recorded on that approval request too.
 
 ## Narration (on-screen messages)
 
@@ -361,8 +361,8 @@ session, so they outlive one. Full guidance: `hv guide approvals`.
 
 | Command | Purpose |
 | --- | --- |
-| `<blocked command> --request-approval [--approval-reason TEXT]` | **Preferred.** On `hv exec` / `spawn` / `file` writes / `clipboard set` / `desktop` auth: attempt the call, and if the gate blocks it, ask for approval of *that exact call* (the account's guardian or a person decides). Still exits 9 (the call did not run); re-run the same command once approved. Inert when the call is allowed. |
-| `hv approvals request <capability>… (--system NAME\|UUID \| --session <uuid>) [--reason TEXT] [--intent TEXT] [--wait]` | Blanket ask: every call of those capabilities on that system. Also how you request `session.open`. One open request per (key, system) — batch them. Name the system with `--system`, or pass `--session` to use that session's system; with neither it exits 4, and `--system` wins when both are given. |
+| `<blocked command> --request-approval [--approval-reason TEXT]` | **Preferred.** On `hv exec` / `spawn` / `file` writes / `clipboard set` / `desktop` auth: pass it when you re-run a blocked call, to ask for approval of *that exact call* (the account's guardian or a person decides). Still exits 9 (the call did not run); re-run the same command once approved. |
+| `hv approvals request <capability>… (--system NAME\|UUID \| --session <uuid>) [--reason TEXT] [--intent TEXT] [--wait]` | After a refusal, ask for every call of those capabilities on that system. Also how you request `session.open`. One open request per (key, system). Name the system with `--system`, or pass `--session` to use that session's system; with neither it exits 4, and `--system` wins when both are given. |
 | `hv approvals wait <approval-uuid> [--timeout 15m]` | Block until decided. Exit 0 approved, 3 denied/revoked, 1 expired or local timeout (the request stays open). On approval it says what was granted: one use of this exact call, this exact call, or all calls of the capability. |
 | `hv approvals status <approval-uuid>` | Non-blocking read; exits 0 whatever the verdict. Shows the exact call a bound grant covers. |
 | `hv approvals list --session <uuid>` | This key's open requests and live grants on the session's system, marked `[exact call]` or `[capability-wide]`, with time remaining. |

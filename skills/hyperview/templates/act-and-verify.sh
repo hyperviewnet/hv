@@ -32,9 +32,6 @@ SESSION="$(hv session start "$SYSTEM" --task "act-and-verify example" --json | j
 [ -n "$SESSION" ] || { echo "Failed to start session." >&2; exit 1; }
 trap 'hv session end "$SESSION" >/dev/null 2>&1 || true' EXIT
 
-# Confirm the capabilities we intend to use are granted.
-hv capabilities check --session "$SESSION"
-
 # Know the state: the pid of the focused window, if it is the app's. The chord
 # below passes it as --if-active-pid, so it is refused if focus moves meanwhile.
 focused_pid() {

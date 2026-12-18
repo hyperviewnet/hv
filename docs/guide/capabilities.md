@@ -15,8 +15,9 @@ To see which ones are *actually* granted on a session:
 hv capabilities check --session <uuid>
 ```
 
-The output groups capabilities into three states so an AI can branch on
-"can I do X here?" without trial-and-error:
+The output groups capabilities into three states. Read it to answer the
+person or to understand a refusal; it is not needed before acting — the
+console decides when a call is made:
 
 ```
 granted            usable right now
